@@ -1,4 +1,4 @@
-"""Root URL configuration for radwan-cafe-backend."""
+"""Root URL configuration for daftar-cafe-backend."""
 
 from django.contrib import admin
 from django.urls import include, path

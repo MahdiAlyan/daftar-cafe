@@ -1,4 +1,4 @@
-"""ASGI config for radwan-cafe-backend.
+"""ASGI config for daftar-cafe-backend.
 
 Defaults to prod on PythonAnywhere, dev elsewhere. Set
 ``DJANGO_SETTINGS_MODULE`` explicitly to override.

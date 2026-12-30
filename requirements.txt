@@ -1,4 +1,4 @@
-# Runtime dependencies for radwan-cafe-backend.
+# Runtime dependencies for daftar-cafe-backend.
 # Database is SQLite (stdlib) — no psycopg / DATABASE_URL driver needed.
 Django>=6.0,<6.1
 djangorestframework>=3.17,<3.18

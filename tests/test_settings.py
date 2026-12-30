@@ -23,13 +23,13 @@ def test_settings_get(auth_client):
 def test_settings_patch(auth_client):
     resp = auth_client.patch(
         "/api/settings/",
-        {"shop_name": "Radwan Cafe", "currency_code": "LBP"},
+        {"shop_name": "Daftar Cafe", "currency_code": "LBP"},
         format="json",
     )
     assert resp.status_code == 200
-    assert resp.data["shop_name"] == "Radwan Cafe"
+    assert resp.data["shop_name"] == "Daftar Cafe"
     AppSettings.load().refresh_from_db()
-    assert AppSettings.load().shop_name == "Radwan Cafe"
+    assert AppSettings.load().shop_name == "Daftar Cafe"
 
 
 def test_appsettings_is_singleton():

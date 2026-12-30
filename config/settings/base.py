@@ -1,5 +1,5 @@
 """
-Base settings for radwan-cafe-backend.
+Base settings for daftar-cafe-backend.
 
 Shared by dev and prod. Environment-specific overrides live in
 ``config/settings/dev.py`` and ``config/settings/prod.py``.
@@ -152,9 +152,9 @@ REST_FRAMEWORK = {
 }
 
 SPECTACULAR_SETTINGS = {
-    "TITLE": "Radwan Cafe Backend API",
+    "TITLE": "Daftar Cafe Backend API",
     "DESCRIPTION": (
-        "REST API for the Radwan Cafe coffee shop management app. "
+        "REST API for the Daftar Cafe coffee shop management app. "
         "Money fields are integer minor units (cents). Note: net profit is "
         'labeled "potentially available profit" — it does not imply cash on '
         "hand, since money may already be spent or reinvested."
