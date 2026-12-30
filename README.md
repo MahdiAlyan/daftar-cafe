@@ -1,4 +1,4 @@
-# Coffee shop API
+# Daftar Cafe / دفتر القهوة
 
 The server behind a coffee shop's phone app: products, sales, purchases, expenses, stock and reports, for one owner. Built with Django and Django REST Framework.
 

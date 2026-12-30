@@ -1,7 +1,7 @@
-# Radwan Cafe — Backend Specification (Django + DRF)
+# Daftar Cafe — Backend Specification (Django + DRF)
 
 This document specifies a Python/Django backend that becomes the **sole
-source of truth** for the Radwan Cafe coffee shop management app,
+source of truth** for the Daftar Cafe coffee shop management app,
 replacing the local Drift/SQLite database currently used by the Flutter
 client. It was written
 before the code; where the two differ, [`DECISIONS.md`](../DECISIONS.md)
@@ -62,7 +62,7 @@ test style already used in the Flutter test suite.
 ## 3. Project Structure
 
 ```
-radwan-cafe-backend/
+daftar-cafe-backend/
 ├── manage.py
 ├── pyproject.toml            # or requirements.txt + requirements-dev.txt
 ├── .env.example
@@ -548,7 +548,7 @@ request/response shape and auth enforcement.
 DEBUG=False
 SECRET_KEY=
 ALLOWED_HOSTS=
-DATABASE_URL=postgres://user:pass@host:5432/radwan_cafe
+DATABASE_URL=postgres://user:pass@host:5432/daftar_cafe
 CORS_ALLOWED_ORIGINS=
 ```
 

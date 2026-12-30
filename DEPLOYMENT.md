@@ -1,4 +1,6 @@
-# Deployment — radwan-cafe-backend
+# Deployment — Daftar Cafe
+
+The app was called Radwan Cafe before. The server account, address and folders below still use that name, so the commands are written as they are on the server.
 
 Target: **https://radwancafe.pythonanywhere.com/** on
 [PythonAnywhere](https://www.pythonanywhere.com/). SQLite database, no
