@@ -1,12 +1,10 @@
 # Implementation Decisions
 
-This backend implements the spec in [`README.md`](README.md) exactly, with
-the deviations mandated by the build prompt's overrides and a few small
-choices made where the spec left room. Overrides win over the spec; the
-choices below are documented per the prompt's instruction to record
-ambiguities rather than stop.
+This backend implements [the specification](docs/specification.md) exactly, with
+the changes listed here and a few small choices made where the spec left
+room. These changes win over the spec.
 
-## Mandated overrides (from the build prompt)
+## Changes to the specification
 
 1. **SQLite everywhere** (dev, tests, prod). No PostgreSQL, no
    `DATABASE_URL`, no `psycopg`. DB path is `BASE_DIR/db.sqlite3`,

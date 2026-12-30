@@ -3,11 +3,9 @@
 This document specifies a Python/Django backend that becomes the **sole
 source of truth** for the Radwan Cafe coffee shop management app,
 replacing the local Drift/SQLite database currently used by the Flutter
-client. It is written to be detailed enough for an AI or engineer to
-implement the backend from scratch in a **separate project/repo**
-(suggested name: `radwan-cafe-backend`). Once the backend exists, the
-Flutter app in this repo will be updated to call it instead of its local
-database.
+client. It was written
+before the code; where the two differ, [`DECISIONS.md`](../DECISIONS.md)
+says why.
 
 > **Scope change note:** the original Flutter app was designed offline-first
 > (no accounts, no cloud, local-only storage). This backend is a deliberate
@@ -17,39 +15,10 @@ database.
 > changed here should keep the same business rules already implemented
 > and tested in the Flutter app's `core/finance/` layer.
 
-> **See also:** [`BACKEND_INTEGRATION.md`](BACKEND_INTEGRATION.md) — the
+> **See also:** [`BACKEND_INTEGRATION.md`](../BACKEND_INTEGRATION.md) — the
 > companion document for whoever migrates *this* Flutter codebase to
 > consume the backend described below. Implement the backend from this
 > file; implement the Flutter-side changes from that one.
-
----
-
-## Running Locally (implementation)
-
-This repository now **contains** the implemented backend. The spec below is
-the contract it fulfils. See [`DECISIONS.md`](DECISIONS.md) for how the
-build's SQLite/PythonAnywhere overrides were applied, and
-[`DEPLOYMENT.md`](DEPLOYMENT.md) for production.
-
-```bash
-python -m venv .venv
-# Windows:  .venv\Scripts\activate     Linux/macOS: source .venv/bin/activate
-pip install -r requirements-dev.txt
-python manage.py migrate                       # creates SQLite db + seeds defaults
-python manage.py create_owner --username owner # prompts for a password
-python manage.py runserver
-```
-
-- API: `http://127.0.0.1:8000/api/` · Swagger UI: `/api/docs/`
-- Auth: `POST /api/auth/login/` → `{ token, shop_name }`; send
-  `Authorization: Token <token>` on every other request.
-- Tests: `pytest`
-
-**Stack as built:** Python 3.13 · Django 6.0 · DRF · SQLite (dev/test/prod)
-· `django-environ` config · `drf-spectacular` docs. Project layout:
-`config/` (split settings), `apps/` (accounts, catalog, sales, purchases,
-expenses, stock, reports, shop_config), `common/` (money, enums, pagination,
-date-range, permissions), `tests/`.
 
 ---
 

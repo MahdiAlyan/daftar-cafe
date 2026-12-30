@@ -2,7 +2,7 @@
 
 This document tells whoever migrates this Flutter app **exactly how** to
 switch it from local-only storage (Drift/SQLite) to the Django REST API
-specified in [`README.md`](README.md). Read that file first — this one
+specified in [`docs/specification.md`](docs/specification.md). Read that file first — this one
 assumes its data model and endpoint list as given and focuses on what
 changes *in this Flutter codebase*, file by file.
 
@@ -23,7 +23,7 @@ the same discipline used to build the rest of this app.
 | `core/utils/money.dart` | **Unchanged** | None — still the right way to represent money client-side |
 | `core/database/*.dart` (Drift) | — | **Deleted** once migration is complete (§9, last step) |
 | `core/routing/*.dart` | Route paths stay the same | Add `/login` route + auth redirect guard |
-| Settings screen | Shop name / currency editing UX | Backup/Restore section removed (server owns backups now, see README §9); "Export CSV" buttons now call API download endpoints instead of local file writes |
+| Settings screen | Shop name / currency editing UX | Backup/Restore section removed (server owns backups now, see the specification §9); "Export CSV" buttons now call API download endpoints instead of local file writes |
 
 ---
 
@@ -74,7 +74,7 @@ Create `lib/core/network/`:
   rethrow as one of these — screens should never need to know about Dio.
 
 - **`api_endpoints.dart`** — one place listing every path from
-  README.md §6 as a constant, so a typo in a URL string is a compile-time
+  the specification §6 as a constant, so a typo in a URL string is a compile-time
   grep-away, not a runtime 404.
 
 This mirrors how `core/database/database_provider.dart` centralized the
@@ -108,7 +108,7 @@ spec). This is the one genuinely new user-facing flow.
    kicks in automatically.
 
 There's no self-registration screen — the owner account is provisioned
-server-side via the `create_owner` management command (README §4). Don't
+server-side via the `create_owner` management command (the specification §4). Don't
 build a signup form.
 
 ---
@@ -185,7 +185,7 @@ reopens the screen.
    sees and staleness there is most visible.
 
 **Do not** attempt to build WebSocket/SSE-based live sync for v1 — the
-backend spec explicitly excludes it (README §1). The invalidation
+backend spec explicitly excludes it (the specification §1). The invalidation
 approach above is the correct v1 solution.
 
 ---
@@ -193,7 +193,7 @@ approach above is the correct v1 solution.
 ## 6. Offline behavior after the migration
 
 The app is no longer offline-capable by design (this was an explicit,
-confirmed trade-off — see README's scope-change note). Still, handle
+confirmed trade-off — see the specification's scope-change note). Still, handle
 network failure gracefully rather than crashing or hanging:
 
 - Every `FutureProvider`/`AsyncNotifier` naturally exposes an `error`
@@ -226,7 +226,7 @@ classes in each feature's `models/` folder (some already exist, e.g.
 `lib/features/sales/models/cart_item.dart` — follow that style):
 
 - `lib/features/products/models/product.dart` — `Product` class with
-  `fromJson`/`toJson` matching the API shape in README §5.2. Use
+  `fromJson`/`toJson` matching the API shape in the specification §5.2. Use
   `json_serializable` + `build_runner` (you're already set up for
   codegen from the Drift days) **or** hand-write `fromJson` — for a
   model set this small, hand-written is fine and keeps `build_runner`
@@ -258,7 +258,7 @@ practical — this is what limits the blast radius on screens/providers.
 | `features/products/providers/products_repository.dart` | `db.select(db.products)...` | `GET /api/products/`, `POST /api/products/`, `PATCH /api/products/{id}/`, `POST /api/products/{id}/archive|restore/`, `POST /api/products/{id}/enable-stock-tracking/` |
 | `features/sales/providers/sales_repository.dart` | `db.transaction(...)` building `Sale`+`SaleItem` rows locally | `POST /api/sales/` with `{"items": [{"product_id", "quantity"}]}` — **note the server now computes prices/totals**; `completeSale()` no longer takes price/cost off the local `CartItem`, only `productId` + `quantity`. `CartItem.unitPrice`/`unitCost` become **display-only** (for the local running total, §1), not authoritative. |
 | `features/sales/providers/sales_repository.dart` (void) | local `voidSale()` transaction | `POST /api/sales/{id}/void/` |
-| `features/purchases/providers/purchases_repository.dart` | local unit-cost calc + writes | `POST /api/purchases/` — server does the unit-cost calc (README §7.3); stop calling `calculatePurchaseUnitCost()` for the *authoritative* value, but you can still call it client-side to show a live preview in the form before submit (same "local preview vs. server truth" pattern as the cart) |
+| `features/purchases/providers/purchases_repository.dart` | local unit-cost calc + writes | `POST /api/purchases/` — server does the unit-cost calc (the specification §7.3); stop calling `calculatePurchaseUnitCost()` for the *authoritative* value, but you can still call it client-side to show a live preview in the form before submit (same "local preview vs. server truth" pattern as the cart) |
 | `features/expenses/providers/expenses_repository.dart` | direct table CRUD | `GET/POST /api/expenses/`, `PATCH/DELETE /api/expenses/{id}/`, `GET/POST /api/expense-categories/` |
 | `features/stock/providers/stock_repository.dart` | direct table CRUD | `GET /api/stock/`, `GET /api/stock/{id}/movements/`, `POST /api/stock/{id}/adjust/` |
 | `features/reports/providers/reports_providers.dart` | client-side aggregation over locally-streamed tables (`reports_engine.dart`) | `GET /api/reports/summary|products|categories|expenses/?from=&to=` — **the aggregation moves server-side**; `core/finance/reports_engine.dart`'s aggregation functions (`aggregateProductStats`, etc.) become dead code and can be deleted once the reports screen is fully wired to the new endpoints. Keep `finance_calculator.dart` (still used for the local cart preview). |
